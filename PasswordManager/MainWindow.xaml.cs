@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+
 namespace PasswordManager
 {
     /// <summary>
@@ -114,6 +115,31 @@ namespace PasswordManager
         {
             Clipboard.SetText(password_txt.Text);
             btn_copy.Content = "Пароль скопирован";
+        }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            PasswordStore passwordStore = new PasswordStore();
+            MessageBox.Show(Convert.ToString(Application.Current.Windows.Count));
+            if (Application.Current.Windows.Count > 1)
+            {
+                return;
+            }
+            else
+            {
+                passwordStore.Show();
+            }
+
+            
+        }
+
+        private void MenuItem_Click_1(object sender, RoutedEventArgs e)
+        {
+            MainWindow main = new MainWindow();
+            if (main != null)
+            {
+                return;
+            }  
         }
     }
 }
