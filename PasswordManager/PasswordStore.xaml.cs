@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace PasswordManager
 {
@@ -22,6 +23,7 @@ namespace PasswordManager
     /// </summary>
     public partial class PasswordStore : Window
     {
+        bool isOpen;
         ObservableCollection<Password> passwords = new ObservableCollection<Password>();
 
         public PasswordStore()
@@ -40,5 +42,30 @@ namespace PasswordManager
 
         }
 
+        private void MenuItem_Click1(object sender, RoutedEventArgs e)
+        {
+            isOpen = Application.Current.Windows.OfType<MainWindow>().Any();
+            if (!isOpen)
+            {
+                MenuNavigation.OpenGeneration();
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            isOpen = Application.Current.Windows.OfType<PasswordStore>().Any();
+            if (!isOpen)
+            {
+                MenuNavigation.OpenStore();
+            }
+            else
+            {
+                return;
+            }
+        }
     }
 }

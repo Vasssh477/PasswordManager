@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Linq;
 
 
 namespace PasswordManager
@@ -25,6 +26,7 @@ namespace PasswordManager
         string password;
         string charasters;
         int indexCharasters;
+        bool isOpen;
         public MainWindow()
         {
             InitializeComponent();
@@ -117,29 +119,31 @@ namespace PasswordManager
             btn_copy.Content = "Пароль скопирован";
         }
 
-        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        public void MenuItem_Click(object sender, RoutedEventArgs e)
         {
-            PasswordStore passwordStore = new PasswordStore();
-            MessageBox.Show(Convert.ToString(Application.Current.Windows.Count));
-            if (Application.Current.Windows.Count > 1)
+            isOpen = Application.Current.Windows.OfType<PasswordStore>().Any();
+            if (!isOpen)
             {
-                return;
+                MenuNavigation.OpenStore();
             }
             else
             {
-                passwordStore.Show();
+                return;
             }
-
             
         }
 
-        private void MenuItem_Click_1(object sender, RoutedEventArgs e)
+        public void MenuItem_Click_1(object sender, RoutedEventArgs e)
         {
-            MainWindow main = new MainWindow();
-            if (main != null)
+            isOpen = Application.Current.Windows.OfType<MainWindow>().Any();
+            if (!isOpen)
+            {
+                MenuNavigation.OpenGeneration();
+            }
+            else
             {
                 return;
-            }  
+            }
         }
     }
 }
