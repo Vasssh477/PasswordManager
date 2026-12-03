@@ -67,5 +67,11 @@ namespace PasswordManager
                 return;
             }
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            AddingForm addingForm = new AddingForm();
+            addingForm.Show();
+        }
     }
 }

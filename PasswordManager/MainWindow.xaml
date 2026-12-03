@@ -8,7 +8,8 @@
         Title="Password Manager"
         Height="500"
         Width="800"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        Background="#0B132B">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
@@ -16,68 +17,113 @@
         <Grid.RowDefinitions>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Menu Grid.Row="0" Grid.Column="0">
+        <Menu x:Name="menu" Grid.Row="0" 
+              Grid.Column="0" 
+              Background="{x:Null}" 
+              Foreground="#F1F1F1" 
+              Margin="20 10 0 0" 
+              FontFamily="Oswald" 
+              FontWeight="Bold" FontSize="16">
             <MenuItem Header="Генерация" Click="MenuItem_Click_1"/>
             <MenuItem Header="Мои пароли" Click="MenuItem_Click"/>
         </Menu>
-        <Grid HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-        Width="350">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="50"/>
-                <RowDefinition Height="40"/>
-                <RowDefinition Height="40"/>
-                <RowDefinition Height="50"/>
-                <RowDefinition Height="30"/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <TextBlock x:Name="password_txt" Text="Password"
-                   Grid.Row="0"
-                   Grid.Column="0"
-                   FontSize="18"
-                   VerticalAlignment="Center" HorizontalAlignment="Center"
-                   TextWrapping="Wrap"/>
-
-            <Button Content="Генерация"
-                Grid.Row="0"
-                Grid.Column="1"
-                Margin="5"
-                Click="Button_Click"/>
-
-            <CheckBox x:Name="spec_box" Grid.Row="1"
-                  Grid.Column="0"
-                  Content="Специальные символы"
-                  VerticalAlignment="Center"/>
-
-            <CheckBox x:Name="digit_box" Grid.Row="2"
-                  Grid.Column="0"
-                  Content="Цифры"
-                  VerticalAlignment="Center"/>
-
-            <Label x:Name="lb_lenght" Content="Длина: 8"
-               Grid.Row="3"
-               Grid.Column="0"
-               VerticalAlignment="Center"/>
-            <Button x:Name="btn_copy" Content="Копировать" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4" Margin="3" Click="Button_Click_3"/>
-            <Grid Grid.Row="3" Grid.Column="1">
-
+        <Border Background="#1C2541"
+            Width="360"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            CornerRadius="15">
+            <Grid HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Width="350">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="30"/>
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-
-                <Button Content="+"
+                <Border Background="#FF3A506B" 
+                    Margin="5" 
+                    CornerRadius="5">
+                    <TextBlock x:Name="password_txt" 
+                    Text="Password"
+                    FontFamily="Oswald" FontWeight="Bold"     
+                    Grid.Row="0"
                     Grid.Column="0"
-                    Margin="3" Click="Button_Click_1"/>
-
-                <Button Content="-"
+                    FontSize="18"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    TextWrapping="Wrap"
+                    Foreground="#F8FAFC"/>
+                </Border>
+                <Button Content="Генерация"
+                FontFamily="Oswald" 
+                FontWeight="Bold"
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="5"
+                Click="Button_Click"
+                Foreground="#F8FAFC"
+                Background="#3A506B"/>
+                <CheckBox x:Name="spec_box" 
+                Grid.Row="1"
+                Grid.Column="0"
+                FontFamily="Oswald" 
+                FontWeight="Bold"
+                Content="Специальные символы"
+                Foreground="White"
+                VerticalAlignment="Center"/>
+                <CheckBox x:Name="digit_box" 
+                Grid.Row="2"
+                Grid.Column="0"
+                FontFamily="Oswald" 
+                FontWeight="Bold"
+                Foreground="White"
+                Content="Цифры"
+                VerticalAlignment="Center"/>
+                <Label x:Name="lb_lenght" 
+                Content="Длина: 8"
+                FontFamily="Oswald" FontWeight="Bold"
+                Foreground="White"
+                Grid.Row="3"
+                Grid.Column="0"
+                VerticalAlignment="Center"/>
+                <Button x:Name="btn_copy" 
+                Content="Копировать" 
+                Grid.Column="0" 
+                Grid.ColumnSpan="2" 
+                Grid.Row="4" 
+                Margin="3" 
+                Background="#3A506B" 
+                Foreground="White" 
+                Click="Button_Click_3"
+                FontFamily="Oswald" 
+                FontWeight="Bold"/>
+                <Grid Grid.Row="3" Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="+"
+                    Grid.Column="0"
+                    Margin="3" 
+                    FontFamily="Oswald" 
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Background="#3A506B"
+                    Click="Button_Click_1"/>
+                    <Button Content="-"
+                    FontFamily="Oswald" FontWeight="Bold"
+                    Foreground="White"
                     Grid.Column="1"
-                    Margin="3" Click="Button_Click_2"/>
+                    Margin="3"
+                    Background="#3A506B"
+                    Click="Button_Click_2"/>
+                </Grid>
             </Grid>
-        </Grid>
+        </Border>
     </Grid>
 </Window>
